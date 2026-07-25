@@ -15,6 +15,7 @@ This project automates the deployment of a static website on AWS using Terraform
 1. **Control Machine**: Manual EC2 instance running Terraform and Ansible
 2. **Website Server**: Auto-created EC2 instance running Docker container
 3. **Deployment**: Terraform creates infrastructure → Ansible configures → Docker runs website
+![Architecture Diagram](images/diagram.png)
 
 
 ## Key Features
