@@ -1,0 +1,38 @@
+---
+- name: Deploy teacher website
+  hosts: web
+  become: true
+  tasks:
+    - name: Install Docker
+      ansible.builtin.dnf:
+        name: docker
+        state: present
+
+    - name: Start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Copy website files
+      ansible.builtin.copy:
+        src: ../teacher-website/
+        dest: /opt/teacher-website/
+
+    - name: Remove old container
+      ansible.builtin.command: docker rm -f teacher-website
+      ignore_errors: true
+
+    - name: Build Docker image
+      ansible.builtin.command: docker build -t teacher-website /opt/teacher-website
+
+    - name: Run Docker container
+      ansible.builtin.command: docker run -d --name teacher-website -p 80:80 teacher-website
+
+    - name: Check container
+      ansible.builtin.command: docker ps
+      register: result
+
+    - name: Show result
+      ansible.builtin.debug:
+        var: result.stdout
